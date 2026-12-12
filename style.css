@@ -1,0 +1,427 @@
+/* ==========================================================================
+   1. GLOBAL STYLES & CORE ENGINE
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #070b14;
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: 0.4s;
+}
+
+/* ==========================================================================
+   2. ANIMATED GLOW BACKGROUND
+   ========================================================================== */
+.background span {
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.18;
+    animation: float 8s infinite alternate;
+    pointer-events: none;
+}
+
+.background span:nth-child(1) {
+    background: #00e5ff;
+    top: 10%;
+    left: 5%;
+}
+
+.background span:nth-child(2) {
+    background: #8a2be2;
+    right: 5%;
+    top: 30%;
+    animation-delay: 2s;
+}
+
+.background span:nth-child(3) {
+    background: #ff00cc;
+    bottom: 0;
+    left: 40%;
+    animation-delay: 4s;
+}
+
+@keyframes float {
+    from {
+        transform: translate(0, 0) scale(1);
+    }
+    to {
+        transform: translate(80px, -50px) scale(1.3);
+    }
+}
+
+/* ==========================================================================
+   3. NAVIGATION BAR
+   ========================================================================== */
+.navbar {
+    height: 75px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.logo span {
+    color: #00e5ff;
+}
+
+#themeBtn {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.05);
+    color: white;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#themeBtn:hover {
+    transform: rotate(25deg) scale(1.1);
+    background: rgba(0, 229, 255, 0.2);
+}
+
+/* ==========================================================================
+   4. LAYOUT CONTAINERS & HERO REGION
+   ========================================================================== */
+.container {
+    width: 85%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.hero {
+    min-height: 330px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.small-title {
+    color: #00e5ff;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 7vw, 80px);
+    line-height: 0.95;
+}
+
+.hero h1 span {
+    color: transparent;
+    -webkit-text-stroke: 1px #00e5ff;
+}
+
+.description {
+    margin-top: 25px;
+    color: #9ba4b5;
+    max-width: 500px;
+}
+
+.clock {
+    font-size: 25px;
+    letter-spacing: 4px;
+    color: #00e5ff;
+    padding: 25px;
+    border: 1px solid rgba(0, 229, 255, 0.3);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.03);
+    box-shadow: 0 0 25px rgba(0, 229, 255, 0.08);
+}
+
+/* ==========================================================================
+   5. DASHBOARD STATS & PROGRESS TRACKING
+   ========================================================================== */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.stat-card {
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    transition: 0.35s;
+}
+
+.stat-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(0, 229, 255, 0.5);
+    box-shadow: 0 10px 35px rgba(0, 229, 255, 0.08);
+}
+
+.icon {
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.stat-card h3 {
+    font-size: 30px;
+    color: #00e5ff;
+}
+
+.stat-card p {
+    color: #8d96a8;
+    margin-top: 5px;
+}
+
+.progress-section {
+    margin-top: 30px;
+    padding: 25px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.progress-info span:last-child {
+    color: #00e5ff;
+}
+
+.progress-bar {
+    height: 10px;
+    background: #151b29;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progressFill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #00e5ff, #8a2be2, #ff00cc);
+    border-radius: 20px;
+    transition: width 0.7s ease;
+}
+
+/* ==========================================================================
+   6. TASKS MANAGEMENT WORKSPACE
+   ========================================================================== */
+.task-section {
+    margin: 40px 0 80px;
+}
+
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.section-title h2 {
+    font-size: 32px;
+}
+
+.add-btn,
+#saveTask {
+    border: none;
+    background: #00e5ff;
+    color: #041016;
+    font-weight: bold;
+    padding: 12px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.add-btn:hover,
+#saveTask:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px rgba(0, 229, 255, 0.4);
+}
+
+/* Input Workspace Field */
+.input-area {
+    display: none;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.input-area.active {
+    display: flex;
+}
+
+#taskInput {
+    flex: 1;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    outline: none;
+    color: white;
+}
+
+#taskInput:focus {
+    border-color: #00e5ff;
+}
+
+/* Individual Task Template */
+.task {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px;
+    margin-bottom: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 15px;
+    animation: taskIn 0.4s ease;
+    transition: 0.3s;
+}
+
+.task:hover {
+    transform: translateX(5px);
+    border-color: rgba(0, 229, 255, 0.35);
+}
+
+@keyframes taskIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.check {
+    width: 24px;
+    height: 24px;
+    border: 2px solid #00e5ff;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.task.completed .check {
+    background: #00e5ff;
+    color: #071018;
+}
+
+.task.completed .task-text {
+    text-decoration: line-through;
+    opacity: 0.4;
+}
+
+.task-text {
+    flex: 1;
+}
+
+.delete {
+    border: none;
+    background: none;
+    color: #ff5577;
+    cursor: pointer;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.delete:hover {
+    transform: scale(1.2);
+}
+
+/* ==========================================================================
+   7. INTERACTIVE INTERFACE TOASTS & OVERLAYS
+   ========================================================================== */
+.success-message {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    padding: 15px 20px;
+    background: #101827;
+    border: 1px solid #00e5ff;
+    border-radius: 12px;
+    color: #00e5ff;
+    transform: translateY(100px);
+    transition: 0.5s;
+    box-shadow: 0 0 25px rgba(0, 229, 255, 0.2);
+}
+
+.success-message.show {
+    transform: translateY(0);
+}
+
+/* ==========================================================================
+   8. LIGHT THEME INTERFACE OVERRIDES
+   ========================================================================== */
+body.light {
+    background: #eef4f8;
+    color: #101820;
+}
+
+body.light .navbar {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+body.light .stat-card,
+body.light .progress-section,
+body.light .task,
+body.light .clock {
+    background: rgba(255, 255, 255, 0.7);
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+body.light .description,
+body.light .stat-card p {
+    color: #667085;
+}
+
+body.light #taskInput {
+    color: #bb6da9;
+    background: white;
+}
+
+/* ==========================================================================
+   9. RESPONSIVE MEDIA VIEWPORTS ADJUSTMENTS
+   ========================================================================== */
+@media (max-width: 700px) {
+    .container {
+        width: 90%;
+    }
+    .hero {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 50px 0;
+    }
+    .stats {
+        grid-template-columns: 1fr;
+    }
+    .section-title {
+        align-items: flex-end;
+    }
+    .clock {
+        font-size: 18px;
+    }
+    .input-area {
+        flex-direction: column;
+    }
+}
